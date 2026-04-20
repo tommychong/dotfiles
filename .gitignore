@@ -1,2 +1,19 @@
-.vim/bundle/
-.vim
+# Local overrides (not tracked)
+**/.gitconfig.local
+**/.zshrc.local
+**/.zshenv.local
+**/local.nvim
+
+# Editor/OS cruft
+.DS_Store
+*.swp
+*.swo
+*~
+.netrwhist
+
+# nvim
+nvim/.config/nvim/lazy-lock.json.bak
+nvim/.config/nvim/.luarc.json
+
+# dotfiles backup created by install.sh
+dotfiles_backup/

@@ -1,0 +1,49 @@
+# Editor / IDE
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-*
+.netrwhist
+Session.vim
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Rust
+target/
+
+# Go
+/bin/
+/pkg/
+
+# Direnv / env
+.envrc
+.direnv/
+
+# Build / output
+dist/
+build/
+coverage/
+
+# Local notes / scratch
+TODO.local
+scratch/

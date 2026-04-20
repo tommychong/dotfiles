@@ -1,0 +1,94 @@
+; Public/committed git config. Personal identity + signing lives in
+; ~/.gitconfig.local (untracked). See the [include] line at the bottom.
+
+[core]
+    editor       = nvim
+    excludesfile = ~/.gitignore_global
+    autocrlf     = input
+    fsmonitor    = true
+    untrackedCache = true
+    pager        = delta --dark --line-numbers
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+    ff     = only
+
+[push]
+    default       = simple
+    autoSetupRemote = true
+    followTags    = true
+
+[fetch]
+    prune     = true
+    pruneTags = true
+
+[rebase]
+    autoStash = true
+    autosquash = true
+    updateRefs = true
+
+[merge]
+    conflictstyle = zdiff3
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    renames = copies
+
+[rerere]
+    enabled = true
+
+[branch]
+    sort = -committerdate
+
+[column]
+    ui = auto
+
+[color]
+    ui = auto
+
+[commit]
+    verbose = true
+
+[help]
+    autocorrect = prompt
+
+[advice]
+    addIgnoredFile = false
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate       = true
+    light          = false
+    side-by-side   = true
+    line-numbers   = true
+    syntax-theme   = ansi
+
+[alias]
+    st       = status -sb
+    co       = checkout
+    sw       = switch
+    br       = branch
+    ci       = commit -v
+    cia      = commit -v --amend
+    cin      = commit -v --no-edit --amend
+    df       = diff
+    dfc      = diff --cached
+    lg       = log --oneline --graph --decorate -20
+    lga      = log --oneline --graph --decorate --all
+    last     = log -1 HEAD --stat
+    unstage  = restore --staged
+    uncommit = reset --soft HEAD~1
+    wip      = "!git add -A && git commit -m 'wip' --no-verify"
+    fixup    = commit --fixup
+    ri       = "!f() { git rebase -i --autosquash ${1:-HEAD~10}; }; f"
+    aliases  = "!git config --get-regexp ^alias\\. | sed 's/^alias\\.//; s/ / = /'"
+
+; Include local overrides (user.name, user.email, signing, etc.)
+[include]
+    path = ~/.gitconfig.local
