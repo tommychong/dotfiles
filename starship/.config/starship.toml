@@ -1,0 +1,70 @@
+# Starship prompt config. `starship preset` has many; this is a lean two-line.
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$golang\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = false
+command_timeout = 1000
+
+[character]
+success_symbol = "[\u276f](bold green)"
+error_symbol   = "[\u276f](bold red)"
+vimcmd_symbol  = "[\u276e](bold green)"
+
+[directory]
+truncation_length = 4
+truncate_to_repo  = true
+style             = "bold cyan"
+
+[git_branch]
+symbol = " "
+style  = "bold purple"
+
+[git_status]
+style    = "bold yellow"
+conflicted = "="
+ahead      = "\u21e1${count}"
+behind     = "\u21e3${count}"
+diverged   = "\u21c5"
+untracked  = "?"
+stashed    = "$"
+modified   = "!"
+staged     = "+"
+renamed    = "\u00bb"
+deleted    = "\u2718"
+
+[cmd_duration]
+min_time = 2000
+format   = "took [$duration]($style) "
+style    = "yellow"
+
+[python]
+symbol = " "
+format = "via [${symbol}${pyv}(\\($virtualenv\\) )]($style)"
+
+[nodejs]
+symbol = " "
+[rust]
+symbol = " "
+[golang]
+symbol = " "
+
+# Hide host unless on SSH
+[hostname]
+ssh_only = true
+format   = "on [$hostname](bold red) "
+
+[username]
+show_always = false

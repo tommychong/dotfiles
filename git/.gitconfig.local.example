@@ -1,0 +1,19 @@
+; Copy to ~/.gitconfig.local and fill in.
+; This file is NOT symlinked — it's a template.
+;
+; [user]
+;     name  = Your Name
+;     email = you@example.com
+;     signingkey = ssh-ed25519 AAAA...  ; or GPG key id
+;
+; [commit]
+;     gpgsign = true
+;
+; [tag]
+;     gpgsign = true
+;
+; [gpg]
+;     format = ssh    ; or "openpgp"
+;
+; [gpg "ssh"]
+;     allowedSignersFile = ~/.ssh/allowed_signers
